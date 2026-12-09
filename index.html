@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261209c">
+<link rel="stylesheet" href="site.css?v=20261209d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zach Gillespie, software engineer">
 <meta property="og:description" content="Android TV, multi-tenant backends, video decoders and the occasional puzzle about a frog.">
@@ -30,7 +30,7 @@
         <a href="projects.html" class="menu__top">Projects</a>
         <ul class="menu__list">
           <li><a href="triageflow.html">TriageFlow</a></li>
-          <li><a href="lumaire.html">Lumaire</a></li>
+          <li><a href="lumaire.html">Lumaire (formerly AtlasTV)</a></li>
           <li><a href="mgvc.html">MGVC decoder</a></li>
           <li><a href="march-madness.html">Bracket optimizer</a></li>
           <li><a href="games.html">Swap Courier (game)</a></li>
@@ -68,23 +68,141 @@
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="picks-h">
-    <h2 class="section__label" id="picks-h">Some of my projects</h2>
-    <ul class="picks">
-      <li><a href="triageflow.html">
-        <img src="assets/triageflow-triageticket-poster.webp" width="1140" height="582" loading="lazy" alt="TriageFlow’s ticket queue: three support tickets with status, priority, assignee and date.">
-        <b>TriageFlow</b><span>A help desk that several companies share, each seeing only its own tickets</span>
-      </a></li>
-      <li><a href="lumaire.html">
-        <img src="assets/lumaire-home.webp" width="1600" height="900" loading="lazy" alt="Lumaire’s home screen on a TV, with a featured show and a Continue Watching row.">
-        <b>Lumaire</b><span>An Android TV app built around the remote</span>
-      </a></li>
-      <li><a href="games.html">
-        <img src="assets/swap-courier-gameplay.webp" width="1600" height="900" loading="lazy" alt="Swap Courier: a frog courier beside a garden grid of hedges, with a parcel to deliver.">
-        <b>Swap Courier</b><span>A puzzle game I made in Unity</span>
-      </a></li>
-    </ul>
-    <p class="next-links"><a href="projects.html">All projects</a></p>
+  <section class="section wrap" id="work" aria-labelledby="work-h">
+    <h2 class="section__label" id="work-h">Software</h2>
+
+    <article class="project">
+      <div>
+        <h3 class="project__name"><a href="triageflow.html">TriageFlow</a></h3>
+        <p class="project__kind">Help-desk web app · TypeScript, NestJS, PostgreSQL</p>
+        <div class="project__body">
+          <p>A help desk where several companies’ support teams share one app: tickets, replies, internal notes, and alerts when a ticket goes unanswered too long. Each company can only ever see its own data, and tests try to break that rule against a real database. One added index made the main ticket list about twice as fast under load.</p>
+        </div>
+        <p class="project__links"><a href="triageflow.html">Case study</a><a href="https://github.com/Zachgille/triageflow">Source</a></p>
+      </div>
+      <figure class="fig">
+        <video class="shot" src="assets/triageflow-triageticket.mp4" poster="assets/triageflow-triageticket-poster.webp" width="1140" height="582" autoplay muted loop playsinline aria-label="Screen recording: an agent opens the ticket ‘Production login errors’, moves it to Open and assigns it."></video>
+        <div class="fig__plate">
+          <div class="bars" style="--max-v:50" role="img" aria-label="Ticket list load time for the slowest 5% of requests: 42.0 milliseconds before the index, 17.6 milliseconds after.">
+            <div class="bars__row">
+              <div class="bars__label"><span>Ticket list, before the index</span><span class="num">42.0 ms</span></div>
+              <div class="bars__track"><div class="bars__bar" style="--v:42.0"></div></div>
+            </div>
+            <div class="bars__row is-after">
+              <div class="bars__label"><span>After adding one index</span><span class="num">17.6 ms</span></div>
+              <div class="bars__track"><div class="bars__bar" style="--v:17.6"></div></div>
+            </div>
+            <div class="bars__axis" aria-hidden="true"><span style="--t:0">0</span><span style="--t:25">25</span><span style="--t:50">50 ms</span></div>
+          </div>
+        </div>
+        <figcaption>Top: an agent opens an urgent ticket, changes its status and assigns it. Bottom: how long the ticket list took to load for the slowest 5% of requests during a five-minute load test.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project__name"><a href="lumaire.html">Lumaire (formerly AtlasTV)</a></h3>
+        <p class="project__kind">Android TV client · Kotlin, Jetpack Compose, Room</p>
+        <div class="project__body">
+          <p>A media client built for a television and a directional remote. The Movies and Series screens open with sixteen genre shelves, and each shelf used to run its own query, repeating the same work. Now they share one candidate set inside SQLite. Lumaire comes with no content; you connect your own provider.</p>
+        </div>
+        <p class="project__links"><a href="lumaire.html">Case study</a><a href="https://github.com/Zachgille/AtlasTV">Source</a></p>
+      </div>
+      <figure class="fig">
+        <img class="shot" src="assets/lumaire-home.webp" width="1600" height="900" loading="lazy" alt="Lumaire’s home screen on a TV, with a top menu, a featured show, and a Continue Watching row of posters.">
+        <div class="fig__plate">
+          <div class="bars" style="--max-v:1400" role="img" aria-label="Median shelf query time: 1,232 milliseconds with sixteen separate queries, 745 milliseconds with one shared candidate set.">
+            <div class="bars__row">
+              <div class="bars__label"><span>Sixteen separate queries</span><span class="num">1,232 ms</span></div>
+              <div class="bars__track"><div class="bars__bar" style="--v:1232"></div></div>
+            </div>
+            <div class="bars__row is-after">
+              <div class="bars__label"><span>One shared candidate set</span><span class="num">745 ms</span></div>
+              <div class="bars__track"><div class="bars__bar" style="--v:745"></div></div>
+            </div>
+            <div class="bars__axis" aria-hidden="true"><span style="--t:0">0</span><span style="--t:500">500</span><span style="--t:1000">1,000 ms</span></div>
+          </div>
+        </div>
+        <figcaption>Top: the home screen on an Onn TV box. Bottom: median time to fill all sixteen shelves, from three paired runs. Both versions return the same titles in the same order.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project__name"><a href="mgvc.html">MGVC decoder</a></h3>
+        <p class="project__kind">Reverse engineering · Python, C, H.264/MVC</p>
+        <div class="project__body">
+          <p>Panasonic’s MGVC <span class="nw">Blu-rays</span> carry an ordinary <span class="nw">8-bit</span> picture plus an enhancement stream that only Panasonic’s own players use. I worked out how the two combine, from the stream layout and Panasonic’s patent, and wrote tools that rebuild the <span class="nw">12-bit</span> frames.</p>
+        </div>
+        <p class="project__links"><a href="mgvc.html">Case study</a><a href="https://github.com/Zachgille/mgvc-decoder">Source</a></p>
+      </div>
+      <figure class="fig">
+        <div class="fig__plate">
+          <div class="bits" role="img" aria-label="An 8-bit base sample of 146, shifted left four bits, is 2336. Adding a correction of 188 from the enhancement stream gives the 12-bit sample 2524.">
+            <div class="bits__row">
+              <span class="bits__label">Base sample, shifted left 4<small><span class="nw">8-bit</span> value 146</small></span>
+              <span class="bits__cells"><span class="one">1</span><span>0</span><span>0</span><span class="one">1</span><span>0</span><span>0</span><span class="one">1</span><span>0</span><span class="pad">0</span><span class="pad">0</span><span class="pad">0</span><span class="pad">0</span></span>
+              <span class="bits__val">2336</span>
+            </div>
+            <div class="bits__row is-corr">
+              <span class="bits__label">+ Correction<small>enhancement stream</small></span>
+              <span class="bits__cells"><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="one">1</span><span>0</span><span class="one">1</span><span class="one">1</span><span class="one">1</span><span class="one">1</span><span>0</span><span>0</span></span>
+              <span class="bits__val">188</span>
+            </div>
+            <div class="bits__row is-sum">
+              <span class="bits__label">= <span class="nw">12-bit</span> sample<small>matches the original</small></span>
+              <span class="bits__cells"><span class="one">1</span><span>0</span><span>0</span><span class="one">1</span><span class="one">1</span><span class="one">1</span><span>0</span><span class="one">1</span><span class="one">1</span><span class="one">1</span><span>0</span><span>0</span></span>
+              <span class="bits__val">2524</span>
+            </div>
+          </div>
+        </div>
+        <figcaption>The worked example from Panasonic’s patent, which the decoder runs as a self-test. The base layer is lossy (146, where the original’s top eight bits are 157), so the correction carries that error as well as the four missing low bits.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project__name"><a href="march-madness.html">Bracket optimizer</a></h3>
+        <p class="project__kind">March Madness pools · Python, DuckDB, scikit-learn</p>
+        <div class="project__body">
+          <p>The likeliest bracket often isn’t the one most likely to win your pool, because plenty of other people pick it too. This pipeline models matchups, simulates the tournament 50,000 times, and scores candidate brackets against simulated opponents built from public pick rates.</p>
+        </div>
+        <p class="project__links"><a href="march-madness.html">Case study</a><a href="https://github.com/Zachgille/march-madness-optimizer">Source</a></p>
+      </div>
+      <figure class="fig" data-pool>
+        <div class="fig__plate pool">
+          <div class="pool__control">
+            <label for="pool-size-home">Pool size</label>
+            <input id="pool-size-home" name="pool-size" type="range" min="2" max="200" value="25">
+            <output data-out="pool-size" for="pool-size-home">25</output>
+          </div>
+          <div class="pool__picks">
+            <div class="pool__pick" data-pick data-title="0.25" data-share="0.40">
+              <div class="pool__pick-head"><span>Favorite: 25% to win the title, picked by 40%</span><span class="num" data-odds>2.5%</span></div>
+              <div class="pool__track"><div class="pool__bar" style="width:36%"></div></div>
+            </div>
+            <div class="pool__pick is-best" data-pick data-title="0.12" data-share="0.05">
+              <div class="pool__pick-head"><span>Underdog: 12% to win the title, picked by 5%</span><span class="num" data-odds>6.9%</span></div>
+              <div class="pool__track"><div class="pool__bar" style="width:100%"></div></div>
+            </div>
+          </div>
+          <p class="pool__verdict" data-verdict aria-live="polite">In a pool of 25, the underdog pick wins the pool 2.8× as often, despite being half as likely to win the title.</p>
+        </div>
+        <figcaption>Your chance of winning the pool with each champion pick, in a stripped-down model where only the champion counts and ties split evenly. The real evaluator simulates full brackets.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section class="section wrap" aria-labelledby="games-h">
+    <h2 class="section__label" id="games-h">Games</h2>
+    <div class="games">
+      <div class="games__shot"><img src="assets/connect-fore-aim.webp" width="1600" height="900" loading="lazy" alt="Connect Fore!: a nine-column board of colored golf balls on a driving range at dusk, with one column highlighted for the next shot and a score panel showing hole 1 of 18."></div>
+      <div>
+        <h3>Connect Fore!</h3>
+        <p>A golf game played on a connect-four board. Each stroke drops a ball into a column, and lines of four or more score points, so every shot is a strategy choice. I’m making it in Unity for EECS 494, Michigan’s game design course.</p>
+        <p class="small">The game rules are plain C# kept outside Unity, which let us run 752 automated tests and more than 690,000 simulated games to balance it. I led the alpha and beta builds.</p>
+      </div>
+    </div>
   </section>
 
   <section class="section wrap" aria-labelledby="else-h">
@@ -104,7 +222,7 @@
       <a href="./" aria-current="page">About</a>
       <a href="projects.html">Projects</a>
       <a href="triageflow.html">TriageFlow</a>
-      <a href="lumaire.html">Lumaire</a>
+      <a href="lumaire.html">Lumaire (formerly AtlasTV)</a>
       <a href="mgvc.html">MGVC decoder</a>
       <a href="march-madness.html">Bracket optimizer</a>
       <a href="games.html">Swap Courier</a>

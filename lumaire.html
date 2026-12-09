@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261209c">
-<meta property="og:title" content="Lumaire, an Android TV client">
+<link rel="stylesheet" href="site.css?v=20261209d">
+<meta property="og:title" content="Lumaire (formerly AtlasTV), an Android TV client">
 <meta property="og:image" content="https://zachgille.github.io/portfolio/og.png">
 </head>
 <body>
@@ -25,7 +25,7 @@
         <a href="projects.html" class="menu__top">Projects</a>
         <ul class="menu__list">
           <li><a href="triageflow.html">TriageFlow</a></li>
-          <li><a href="lumaire.html" aria-current="page">Lumaire</a></li>
+          <li><a href="lumaire.html" aria-current="page">Lumaire (formerly AtlasTV)</a></li>
           <li><a href="mgvc.html">MGVC decoder</a></li>
           <li><a href="march-madness.html">Bracket optimizer</a></li>
           <li><a href="games.html">Swap Courier (game)</a></li>
@@ -41,8 +41,7 @@
   <p class="crumb"><a href="projects.html">← All projects</a></p>
 
   <header class="cs__head">
-    <h1>Lumaire</h1>
-    <p class="cs__formerly">Formerly known as AtlasTV</p>
+    <h1>Lumaire (formerly AtlasTV)</h1>
     <p class="cs__dek">A media client for Android TV, built around a directional remote: browse movies and series, search a local catalog, keep a watchlist, and pick up where playback stopped.</p>
     <dl class="cs__meta">
       <div><dt>Stack</dt><dd>Kotlin, Jetpack Compose, Room/SQLite, AndroidX Media3, coroutines</dd></div>
@@ -154,6 +153,10 @@
       <img src="assets/lumaire-series.webp" width="1600" height="900" loading="lazy" alt="A series page in Lumaire: title, year, genres and description, Play and Watchlist buttons, a season list on the left and episodes with thumbnails and running times on the right.">
       <figcaption>A series page, with seasons on the left and episodes on the right. Everything shown comes from the user’s own provider.</figcaption>
     </figure>
+  </section>
+
+  <section class="cs__section">
+    <h2>What’s in the repo</h2>
     <p>Discovery metadata (genres and ratings) comes from IMDb’s non-commercial datasets, prepared locally by a script. The repository has JVM unit tests, Android instrumentation tests, exported Room schemas and synthetic parser fixtures. Account settings and device diagnostics stay out of it.</p>
     <p class="note">I renamed the project from AtlasTV to Lumaire, so the repository and package names still use the old name.</p>
   </section>
@@ -170,7 +173,7 @@
       <a href="./">About</a>
       <a href="projects.html">Projects</a>
       <a href="triageflow.html">TriageFlow</a>
-      <a href="lumaire.html" aria-current="page">Lumaire</a>
+      <a href="lumaire.html" aria-current="page">Lumaire (formerly AtlasTV)</a>
       <a href="mgvc.html">MGVC decoder</a>
       <a href="march-madness.html">Bracket optimizer</a>
       <a href="games.html">Swap Courier</a>
