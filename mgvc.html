@@ -20,8 +20,17 @@
   <div class="wrap">
     <a class="top__name" href="./">Zach Gillespie</a>
     <nav aria-label="Site">
-      <a href="./#work">Work</a>
-      <a href="games.html">Games</a>
+      <a href="./">About</a>
+      <div class="menu">
+        <a href="projects.html" class="menu__top">Projects</a>
+        <ul class="menu__list">
+          <li><a href="triageflow.html">TriageFlow</a></li>
+          <li><a href="lumaire.html">Lumaire</a></li>
+          <li><a href="mgvc.html" aria-current="page">MGVC decoder</a></li>
+          <li><a href="march-madness.html">Bracket optimizer</a></li>
+          <li><a href="games.html">Swap Courier (game)</a></li>
+        </ul>
+      </div>
       <a href="resume.html">Résumé</a>
       <a href="mailto:zachgill@umich.edu">Email</a>
     </nav>
@@ -29,7 +38,7 @@
 </header>
 
 <main id="main" class="cs wrap">
-  <p class="crumb"><a href="./#work">← All work</a></p>
+  <p class="crumb"><a href="projects.html">← All projects</a></p>
 
   <header class="cs__head">
     <h1>MGVC decoder</h1>
@@ -142,12 +151,13 @@ output = (base &lt;&lt; 4) + (correction &lt;&lt; max(shift_b - 8, 0))</code></p
 <footer class="foot">
   <div class="wrap">
     <nav class="foot__pages" aria-label="All pages">
-      <a href="./">Home</a>
+      <a href="./">About</a>
+      <a href="projects.html">Projects</a>
       <a href="triageflow.html">TriageFlow</a>
       <a href="lumaire.html">Lumaire</a>
       <a href="mgvc.html" aria-current="page">MGVC decoder</a>
       <a href="march-madness.html">Bracket optimizer</a>
-      <a href="games.html">Games</a>
+      <a href="games.html">Swap Courier</a>
       <a href="resume.html">Résumé</a>
     </nav>
     <span>Zach Gillespie · Ann Arbor, Michigan</span>

@@ -33,7 +33,7 @@
   --surface-2: #dfded7;
   --ink: #17171a;
   --ink-2: #55544f;
-  --ink-3: #85847d;
+  --ink-3: #61615b;
   --rule: #d2d0c8;
   --accent: #2b3fd4;
   --accent-soft: #2b3fd41f;
@@ -52,7 +52,7 @@
     --surface-2: #26262b;
     --ink: #ebeae5;
     --ink-2: #a7a69f;
-    --ink-3: #7b7a74;
+    --ink-3: #8f8f89;
     --rule: #2e2e33;
     --accent: #93a1ff;
     --accent-soft: #93a1ff26;
@@ -137,6 +137,15 @@ kbd {
 .top nav { display: flex; gap: clamp(14px, 2.4vw, 28px); font-size: 15px; }
 .top nav a { text-decoration: none; color: var(--ink-2); }
 .top nav a:hover { color: var(--accent); }
+.top nav { align-items: baseline; }
+.menu { position: relative; }
+.menu__top::after { content: ""; display: inline-block; margin-left: .35em; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.2em) rotate(45deg); }
+.menu__list { display: none; position: absolute; z-index: 10; top: 100%; left: -14px; min-width: 210px; margin: 0; padding: 14px 0 8px; list-style: none; }
+.menu__list::before { content: ""; position: absolute; inset: 6px 0 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; z-index: -1; }
+.menu__list li { margin: 0; }
+.menu__list a { display: block; padding: 7px 14px; white-space: nowrap; }
+.menu:hover .menu__list, .menu:focus-within .menu__list { display: block; }
+@media (hover: none) { .menu__top::after { display: none; } }
 .top nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .45em; }
 
 /* ---------- Home: intro ---------- */
@@ -151,6 +160,12 @@ kbd {
   margin: 0;
 }
 .intro__lede b { font-weight: 640; }
+.intro--page { padding-bottom: clamp(16px, 2.5vw, 28px); }
+.page__title { font-size: clamp(44px, 7.2vw, 92px); line-height: .98; letter-spacing: -.04em; font-weight: 600; }
+.page__dek { max-width: 34em; margin: clamp(16px, 2.2vw, 24px) 0 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35; color: var(--ink-2); }
+.next-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; font-size: 16px; }
+.next-links a::after { content: "→"; margin-left: .3em; }
+.shot { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--rule); background: var(--surface); }
 .intro__meta {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
