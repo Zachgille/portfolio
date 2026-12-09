@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261209b">
+<link rel="stylesheet" href="site.css?v=20261209c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zach Gillespie, software engineer">
 <meta property="og:description" content="Android TV, multi-tenant backends, video decoders and the occasional puzzle about a frog.">
@@ -63,7 +63,20 @@
       </div>
       <figure class="fig">
         <video class="shot" src="assets/triageflow-triageticket.mp4" poster="assets/triageflow-triageticket-poster.webp" width="1140" height="582" autoplay muted loop playsinline aria-label="Screen recording: an agent opens the ticket ‘Production login errors’, moves it to Open and assigns it."></video>
-        <figcaption>The running app: an agent opens an urgent ticket, changes its status and assigns it.</figcaption>
+        <div class="fig__plate">
+          <div class="bars" style="--max-v:50" role="img" aria-label="Ticket list load time for the slowest 5% of requests: 42.0 milliseconds before the index, 17.6 milliseconds after.">
+            <div class="bars__row">
+              <div class="bars__label"><span>Ticket list, before the index</span><span class="num">42.0 ms</span></div>
+              <div class="bars__track"><div class="bars__bar" style="--v:42.0"></div></div>
+            </div>
+            <div class="bars__row is-after">
+              <div class="bars__label"><span>After adding one index</span><span class="num">17.6 ms</span></div>
+              <div class="bars__track"><div class="bars__bar" style="--v:17.6"></div></div>
+            </div>
+            <div class="bars__axis" aria-hidden="true"><span style="--t:0">0</span><span style="--t:25">25</span><span style="--t:50">50 ms</span></div>
+          </div>
+        </div>
+        <figcaption>Top: an agent opens an urgent ticket, changes its status and assigns it. Bottom: how long the ticket list took to load for the slowest 5% of requests during a five-minute load test.</figcaption>
       </figure>
     </article>
 
@@ -78,8 +91,20 @@
         <p class="project__links"><a href="lumaire.html">Case study</a><a href="https://github.com/Zachgille/AtlasTV">Source</a></p>
       </div>
       <figure class="fig">
-        <img class="shot" src="assets/lumaire-home.webp" width="1600" height="900" loading="lazy" alt="Lumaire’s home screen on a TV: a top menu (Search, Home, Shows, Movies, My List, Live TV, Settings), a featured show with Resume and Episodes buttons, and a Continue Watching row of posters with progress bars and time left.">
-        <figcaption>The home screen running on an Onn TV box.</figcaption>
+        <div class="fig__plate">
+          <div class="bars" style="--max-v:1400" role="img" aria-label="Median shelf query time: 1,232 milliseconds with sixteen separate queries, 745 milliseconds with one shared candidate set.">
+            <div class="bars__row">
+              <div class="bars__label"><span>Sixteen separate queries</span><span class="num">1,232 ms</span></div>
+              <div class="bars__track"><div class="bars__bar" style="--v:1232"></div></div>
+            </div>
+            <div class="bars__row is-after">
+              <div class="bars__label"><span>One shared candidate set</span><span class="num">745 ms</span></div>
+              <div class="bars__track"><div class="bars__bar" style="--v:745"></div></div>
+            </div>
+            <div class="bars__axis" aria-hidden="true"><span style="--t:0">0</span><span style="--t:500">500</span><span style="--t:1000">1,000 ms</span></div>
+          </div>
+        </div>
+        <figcaption>Median time to fill all sixteen shelves, from three paired runs on an Onn TV box. Both versions return the same titles in the same order.</figcaption>
       </figure>
     </article>
 
