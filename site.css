@@ -165,6 +165,7 @@ kbd {
 .page__dek { max-width: 34em; margin: clamp(16px, 2.2vw, 24px) 0 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35; color: var(--ink-2); }
 .next-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; font-size: 16px; }
 .next-links a::after { content: "→"; margin-left: .3em; }
+.games + .games { margin-top: clamp(40px, 6vw, 72px); }
 .fig .shot + .fig__plate { margin-top: 12px; }
 .picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); margin: clamp(16px, 2.5vw, 28px) 0 0; padding: 0; list-style: none; }
 .picks li { margin: 0; }
