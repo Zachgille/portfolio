@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games · Zach Gillespie</title>
-<meta name="description" content="Swap Courier, an original puzzle game about a frog who trades places with parcels, and a team recreation of Metroid with a grappling hook level. Windows and Mac downloads.">
+<meta name="description" content="Connect Fore!, a golf game on a connect-four board; Swap Courier, an original puzzle game about a frog who trades places with parcels; and a team recreation of Metroid with a grappling hook level.">
 <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261209d">
-<meta property="og:title" content="Swap Courier and other games">
-<meta property="og:image" content="https://zachgille.github.io/portfolio/assets/swap-courier-gameplay.webp">
+<link rel="stylesheet" href="site.css?v=20261209f">
+<meta property="og:title" content="Connect Fore! and other games">
+<meta property="og:image" content="https://zachgille.github.io/portfolio/assets/connect-fore-aim.webp">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,8 @@
   <div class="wrap">
     <a class="top__name" href="./">Zach Gillespie</a>
     <nav aria-label="Site">
-      <a href="./">About</a>
+      <a href="./">Home</a>
+      <a href="about.html">About</a>
       <div class="menu">
         <a href="projects.html" class="menu__top">Projects</a>
         <ul class="menu__list">
@@ -28,7 +29,7 @@
           <li><a href="lumaire.html">Lumaire (formerly AtlasTV)</a></li>
           <li><a href="mgvc.html">MGVC decoder</a></li>
           <li><a href="march-madness.html">Bracket optimizer</a></li>
-          <li><a href="games.html" aria-current="page">Swap Courier (game)</a></li>
+          <li><a href="games.html" aria-current="page">Games</a></li>
         </ul>
       </div>
       <a href="resume.html">Résumé</a>
@@ -40,8 +41,37 @@
 <main id="main" class="cs wrap">
   <p class="crumb"><a href="projects.html">← All projects</a></p>
 
-  <header class="cs__head" id="swap-courier">
-    <h1>Swap Courier</h1>
+  <header class="cs__head" id="connect-fore">
+    <h1>Connect Fore!</h1>
+    <p class="cs__dek">A golf game played on a connect-four board. Each stroke drops a ball into a column, and lines of four or more score points, so every shot is a strategy choice.</p>
+    <dl class="cs__meta">
+      <div><dt>Made with</dt><dd>Unity, C#</dd></div>
+      <div><dt>Course</dt><dd>EECS 494, team project</dd></div>
+      <div><dt>Play</dt><dd>Still in development, so there isn’t a download yet</dd></div>
+    </dl>
+  </header>
+
+  <figure class="game__hero">
+    <img src="assets/connect-fore-aim.webp" width="1600" height="900" alt="Connect Fore!: a nine-column board of colored golf balls on a driving range at dusk, with one column highlighted for the next shot and a score panel showing hole 1 of 18.">
+    <figcaption>Aiming a shot. The highlighted column shows where the ball will land, and the panel on the right shows the score for the line it would make.</figcaption>
+  </figure>
+
+  <section class="cs__section">
+    <h2>The game</h2>
+    <p>A run is 18 holes. On each stroke you choose a club, a ball and a column, and one shot can set off a chain of lines. Between holes you spend your winnings in a shop on clubs and items, and over many runs you discover 106 clubs, items, bosses and holes.</p>
+    <figure class="cs__media">
+      <img src="assets/connect-fore-shop.webp" width="1600" height="900" loading="lazy" alt="The Pro Shop between holes: three clubs for sale (Gold Tee, Approach Wedge, Tee Shot), a pack shelf, the player's bag and a Next hole button.">
+      <figcaption>The Pro Shop between holes, where you buy clubs and items for the rest of the run.</figcaption>
+    </figure>
+  </section>
+
+  <section class="cs__section">
+    <h2>How it’s built</h2>
+    <p>The game rules are plain C#, kept outside Unity, so the same code runs the game, the automated tests and a player simulator. That let the test suite grow to 752 cases. Over 690,000 simulated games showed that one strategy was winning far too often, and retuning cut its share of wins from 69% to 41–44%. I led the alpha and beta builds.</p>
+  </section>
+
+  <header class="cs__head cs__head--sub" id="swap-courier">
+    <h2>Swap Courier</h2>
     <p class="cs__dek">A little frog, a special parcel, a change of place. Walk, push, and trade places with the parcel along a clear row or column. Deliver it to the doorstep, then find your own way home.</p>
     <dl class="cs__meta">
       <div><dt>Made with</dt><dd>Unity 6, C#, Universal 2D Render Pipeline</dd></div>
@@ -102,13 +132,14 @@
 <footer class="foot">
   <div class="wrap">
     <nav class="foot__pages" aria-label="All pages">
-      <a href="./">About</a>
+      <a href="./">Home</a>
+      <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
       <a href="triageflow.html">TriageFlow</a>
       <a href="lumaire.html">Lumaire (formerly AtlasTV)</a>
       <a href="mgvc.html">MGVC decoder</a>
       <a href="march-madness.html">Bracket optimizer</a>
-      <a href="games.html" aria-current="page">Swap Courier</a>
+      <a href="games.html" aria-current="page">Games</a>
       <a href="resume.html">Résumé</a>
     </nav>
     <span>Zach Gillespie · Ann Arbor, Michigan</span>

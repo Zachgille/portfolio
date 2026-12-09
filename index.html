@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261209d">
+<link rel="stylesheet" href="site.css?v=20261209f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zach Gillespie, software engineer">
 <meta property="og:description" content="Android TV, multi-tenant backends, video decoders and the occasional puzzle about a frog.">
@@ -25,7 +25,8 @@
   <div class="wrap">
     <a class="top__name" href="./">Zach Gillespie</a>
     <nav aria-label="Site">
-      <a href="./" aria-current="page">About</a>
+      <a href="./" aria-current="page">Home</a>
+      <a href="about.html">About</a>
       <div class="menu">
         <a href="projects.html" class="menu__top">Projects</a>
         <ul class="menu__list">
@@ -33,7 +34,7 @@
           <li><a href="lumaire.html">Lumaire (formerly AtlasTV)</a></li>
           <li><a href="mgvc.html">MGVC decoder</a></li>
           <li><a href="march-madness.html">Bracket optimizer</a></li>
-          <li><a href="games.html">Swap Courier (game)</a></li>
+          <li><a href="games.html">Games</a></li>
         </ul>
       </div>
       <a href="resume.html">Résumé</a>
@@ -45,7 +46,7 @@
 <main id="main">
 
   <section class="intro wrap">
-    <p class="intro__lede">I’m <b>Zach Gillespie</b>, a computer science student at the University of Michigan looking for a full-time software engineering job.</p>
+    <h1 class="intro__lede">I’m <b>Zach Gillespie</b>, a computer science student at the University of Michigan looking for a full-time software engineering job.</h1>
     <div class="intro__meta">
       <p>Graduating December 2026.</p>
       <ul class="linklist">
@@ -54,17 +55,6 @@
         <li><a href="https://www.linkedin.com/in/zach-gillespie/">LinkedIn</a></li>
         <li><a href="mailto:zachgill@umich.edu">zachgill@umich.edu</a></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="about-h">
-    <h2 class="section__label" id="about-h">About me</h2>
-    <div class="aside">
-      <h3>What I like to work on</h3>
-      <div>
-        <p>I’m most interested in backend and full-stack roles: databases, performance, and applications that handle a lot of data. I like the parts of an app that users never see, like the database, the API, and the rules about who is allowed to see what.</p>
-        <p class="next-links"><a href="resume.html">Read my résumé</a></p>
-      </div>
     </div>
   </section>
 
@@ -196,20 +186,13 @@
   <section class="section wrap" aria-labelledby="games-h">
     <h2 class="section__label" id="games-h">Games</h2>
     <div class="games">
-      <div class="games__shot"><img src="assets/connect-fore-aim.webp" width="1600" height="900" loading="lazy" alt="Connect Fore!: a nine-column board of colored golf balls on a driving range at dusk, with one column highlighted for the next shot and a score panel showing hole 1 of 18."></div>
+      <a class="games__shot" href="games.html#connect-fore"><img src="assets/connect-fore-aim.webp" width="1600" height="900" loading="lazy" alt="Connect Fore!: a nine-column board of colored golf balls on a driving range at dusk, with one column highlighted for the next shot and a score panel showing hole 1 of 18."></a>
       <div>
         <h3>Connect Fore!</h3>
         <p>A golf game played on a connect-four board. Each stroke drops a ball into a column, and lines of four or more score points, so every shot is a strategy choice. I’m making it in Unity for EECS 494, Michigan’s game design course.</p>
         <p class="small">The game rules are plain C# kept outside Unity, which let us run 752 automated tests and more than 690,000 simulated games to balance it. I led the alpha and beta builds.</p>
+        <p><a href="games.html#connect-fore">More about Connect Fore!</a></p>
       </div>
-    </div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="else-h">
-    <h2 class="section__label" id="else-h">Outside class</h2>
-    <div class="aside">
-      <h3>Michigan Cantor <span class="num" style="font-size:15px;color:var(--ink-3);font-weight:400">2023–2025</span></h3>
-      <p>I founded a student organization for programming and quantitative finance and grew it to 62 members across the College of Engineering and the Ross School of Business. We ran coding projects, course advising, peer mentoring and interview prep, and organized events with Two Sigma and PEAK6.</p>
     </div>
   </section>
 
@@ -219,13 +202,14 @@
 <footer class="foot">
   <div class="wrap">
     <nav class="foot__pages" aria-label="All pages">
-      <a href="./" aria-current="page">About</a>
+      <a href="./" aria-current="page">Home</a>
+      <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
       <a href="triageflow.html">TriageFlow</a>
       <a href="lumaire.html">Lumaire (formerly AtlasTV)</a>
       <a href="mgvc.html">MGVC decoder</a>
       <a href="march-madness.html">Bracket optimizer</a>
-      <a href="games.html">Swap Courier</a>
+      <a href="games.html">Games</a>
       <a href="resume.html">Résumé</a>
     </nav>
     <span>Zach Gillespie · Ann Arbor, Michigan</span>

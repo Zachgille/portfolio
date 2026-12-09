@@ -295,7 +295,7 @@ kbd {
 }
 .bits__cells span:nth-child(4n):not(:last-child) { margin-right: 4px; }
 .bits__cells .one { background: var(--ink); color: var(--bg); box-shadow: none; }
-.bits__cells .pad { color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--rule); background: transparent; border: 1px dashed transparent; opacity: .7; }
+.bits__cells .pad { color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--rule); background: transparent; border: 1px dashed transparent; }
 .bits__cells .off { visibility: hidden; }
 .bits__row.is-corr .one { background: var(--accent); color: var(--on-accent); }
 .bits__row.is-sum { padding-top: 10px; border-top: 1.5px solid var(--ink); }
@@ -422,6 +422,8 @@ input[type="range"]::-moz-range-thumb {
 .cs__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; padding-bottom: clamp(32px, 5vw, 56px); }
 .cs__head h1 { grid-column: 1 / -1; font-size: clamp(44px, 7.2vw, 92px); line-height: .98; letter-spacing: -.04em; font-weight: 600; }
 .cs__formerly { grid-column: 1 / -1; margin: 14px 0 0; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); }
+.cs__head--sub { margin-top: clamp(56px, 8vw, 104px); padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--rule); }
+.cs__head--sub h2 { grid-column: 1 / -1; font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing: -.035em; font-weight: 600; }
 .cs__dek { grid-column: 1 / span 8; margin: clamp(18px, 2.5vw, 28px) 0 0; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.3; letter-spacing: -.012em; color: var(--ink); }
 .cs__meta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; margin: clamp(28px, 4vw, 44px) 0 0; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; }
 .cs__meta dt { color: var(--ink-3); font-size: 13px; margin-bottom: 4px; }
