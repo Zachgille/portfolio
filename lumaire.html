@@ -46,10 +46,16 @@
     <p class="cs__dek">A media client for Android TV, built around a directional remote: browse movies and series, search a local catalog, keep a watchlist, and pick up where playback stopped.</p>
     <dl class="cs__meta">
       <div><dt>Stack</dt><dd>Kotlin, Jetpack Compose, Room/SQLite, AndroidX Media3, coroutines</dd></div>
+      <div><dt>Content</dt><dd>None included. You connect your own content provider.</dd></div>
       <div><dt>Tested on</dt><dd>An Onn TV box, plus JVM and instrumentation tests</dd></div>
       <div><dt>Source</dt><dd><a href="https://github.com/Zachgille/AtlasTV">github.com/Zachgille/AtlasTV</a></dd></div>
     </dl>
   </header>
+
+  <figure class="cs__media">
+    <img src="assets/lumaire-home.webp" width="1600" height="900" alt="Lumaire’s home screen on a TV: a top menu (Search, Home, Shows, Movies, My List, Live TV, Settings), a featured show with Resume and Episodes buttons, and a Continue Watching row of posters with progress bars and time left.">
+    <figcaption>The home screen on an Onn TV box. The blue outline shows which item the remote is on.</figcaption>
+  </figure>
 
   <section class="cs__section">
     <h2>Sixteen shelves, one query</h2>
@@ -142,8 +148,13 @@
   </section>
 
   <section class="cs__section">
-    <h2>What’s in the repo</h2>
-    <p>Lumaire doesn’t include any content. You point it at a media source you’re authorized to use, and discovery metadata (genres and ratings) comes from IMDb’s non-commercial datasets, prepared locally by a script. The repository has JVM unit tests, Android instrumentation tests, exported Room schemas and synthetic parser fixtures. Account settings and device diagnostics stay out of it.</p>
+    <h2>Bring your own provider</h2>
+    <p>Lumaire is only the app. It doesn’t come with any movies, shows or channels, and I don’t offer a content provider. To use it, you sign in to your own provider, one you’re authorized to use, and Lumaire shows that provider’s library.</p>
+    <figure class="cs__media">
+      <img src="assets/lumaire-series.webp" width="1600" height="900" loading="lazy" alt="A series page in Lumaire: title, year, genres and description, Play and Watchlist buttons, a season list on the left and episodes with thumbnails and running times on the right.">
+      <figcaption>A series page, with seasons on the left and episodes on the right. Everything shown comes from the user’s own provider.</figcaption>
+    </figure>
+    <p>Discovery metadata (genres and ratings) comes from IMDb’s non-commercial datasets, prepared locally by a script. The repository has JVM unit tests, Android instrumentation tests, exported Room schemas and synthetic parser fixtures. Account settings and device diagnostics stay out of it.</p>
     <p class="note">I renamed the project from AtlasTV to Lumaire, so the repository and package names still use the old name.</p>
   </section>
 
