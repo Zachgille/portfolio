@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumaire, an Android TV client · Zach Gillespie</title>
+<title>Lumaire (formerly AtlasTV), an Android TV client · Zach Gillespie</title>
 <meta name="description" content="How sixteen genre shelves on an Android TV client went from sixteen queries to one shared candidate set, and what else the app does to keep a remote feeling quick.">
 <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
@@ -33,6 +33,7 @@
 
   <header class="cs__head">
     <h1>Lumaire</h1>
+    <p class="cs__formerly">Formerly known as AtlasTV</p>
     <p class="cs__dek">A media client for Android TV, built around a directional remote: browse movies and series, search a local catalog, keep a watchlist, and pick up where playback stopped.</p>
     <dl class="cs__meta">
       <div><dt>Stack</dt><dd>Kotlin, Jetpack Compose, Room/SQLite, AndroidX Media3, coroutines</dd></div>
@@ -96,6 +97,33 @@
       <li>If every card waiting on a download goes away, the download is cancelled.</li>
       <li>Disk-cache reads and network fetches have separate concurrency limits, so images already on disk don’t wait behind slow downloads.</li>
     </ul>
+    <figure class="fig">
+      <div class="fig__plate diagram">
+        <svg viewBox="0 0 955 262" role="img" aria-labelledby="posters-title">
+          <title id="posters-title">Three kinds of poster requests reach Lumaire's image scheduler: a poster coming into view, which jumps the queue; prefetch work for nearby cards, which waits its turn; and two cards that need the same poster, which share one download. The scheduler sends work to disk-cache reads and network fetches, each with its own concurrency limit, and both end in a decoded poster on screen.</title>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="d-head"/></marker>
+          </defs>
+          <g class="d-edges" marker-end="url(#arrow)">
+            <path d="M220 44H258V108H296"/>
+            <path d="M220 131H296"/>
+            <path d="M220 218H258V154H296"/>
+            <path d="M530 108H575V66H616"/>
+            <path d="M530 154H575V196H616"/>
+            <path d="M790 66H812V118H831"/>
+            <path d="M790 196H812V144H831"/>
+          </g>
+          <g class="d-node is-data"><rect x="10" y="8" width="210" height="72" rx="4"/><text x="115" y="40" text-anchor="middle"><tspan class="d-t">Poster comes into view</tspan><tspan x="115" dy="19" class="d-s">jumps the queue</tspan></text></g>
+          <g class="d-node"><rect x="10" y="95" width="210" height="72" rx="4"/><text x="115" y="127" text-anchor="middle"><tspan class="d-t">Prefetch, nearby cards</tspan><tspan x="115" dy="19" class="d-s">waits its turn</tspan></text></g>
+          <g class="d-node"><rect x="10" y="182" width="210" height="72" rx="4"/><text x="115" y="214" text-anchor="middle"><tspan class="d-t">Two cards, one poster</tspan><tspan x="115" dy="19" class="d-s">share one download</tspan></text></g>
+          <g class="d-node"><rect x="300" y="60" width="230" height="142" rx="4"/><text x="415" y="104" text-anchor="middle"><tspan class="d-t">Image scheduler</tspan><tspan x="415" dy="22" class="d-s">visible posters first</tspan><tspan x="415" dy="18" class="d-s">one decode per image</tspan><tspan x="415" dy="18" class="d-s">cancels unwanted downloads</tspan></text></g>
+          <g class="d-node"><rect x="620" y="30" width="170" height="72" rx="4"/><text x="705" y="62" text-anchor="middle"><tspan class="d-t">Disk-cache reads</tspan><tspan x="705" dy="19" class="d-s">own concurrency limit</tspan></text></g>
+          <g class="d-node"><rect x="620" y="160" width="170" height="72" rx="4"/><text x="705" y="192" text-anchor="middle"><tspan class="d-t">Network fetches</tspan><tspan x="705" dy="19" class="d-s">own concurrency limit</tspan></text></g>
+          <g class="d-node is-data"><rect x="835" y="95" width="110" height="72" rx="4"/><text x="890" y="127" text-anchor="middle"><tspan class="d-t">On screen</tspan><tspan x="890" dy="19" class="d-s">decoded poster</tspan></text></g>
+        </svg>
+      </div>
+      <figcaption>How the rules above fit together. Because disk reads and network fetches have separate limits, a poster that is already cached never waits behind a slow download.</figcaption>
+    </figure>
   </section>
 
   <section class="cs__section">
@@ -107,7 +135,7 @@
   <section class="cs__section">
     <h2>What’s in the repo</h2>
     <p>Lumaire doesn’t include any content. You point it at a media source you’re authorized to use, and discovery metadata (genres and ratings) comes from IMDb’s non-commercial datasets, prepared locally by a script. The repository has JVM unit tests, Android instrumentation tests, exported Room schemas and synthetic parser fixtures. Account settings and device diagnostics stay out of it.</p>
-    <p class="note">The project was called AtlasTV until recently, so the repository and package names still use the old name.</p>
+    <p class="note">I renamed the project from AtlasTV to Lumaire, so the repository and package names still use the old name.</p>
   </section>
 
   <nav class="next" aria-label="Next case study">
@@ -118,6 +146,15 @@
 
 <footer class="foot">
   <div class="wrap">
+    <nav class="foot__pages" aria-label="All pages">
+      <a href="./">Home</a>
+      <a href="triageflow.html">TriageFlow</a>
+      <a href="lumaire.html" aria-current="page">Lumaire</a>
+      <a href="mgvc.html">MGVC decoder</a>
+      <a href="march-madness.html">Bracket optimizer</a>
+      <a href="games.html">Games</a>
+      <a href="resume.html">Résumé</a>
+    </nav>
     <span>Zach Gillespie · Ann Arbor, Michigan</span>
     <nav aria-label="Elsewhere">
       <a href="mailto:zachgill@umich.edu">zachgill@umich.edu</a>
