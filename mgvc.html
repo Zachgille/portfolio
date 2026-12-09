@@ -20,8 +20,17 @@
   <div class="wrap">
     <a class="top__name" href="./">Zach Gillespie</a>
     <nav aria-label="Site">
-      <a href="./#work">Work</a>
-      <a href="games.html">Games</a>
+      <a href="./">About</a>
+      <div class="menu">
+        <a href="projects.html" class="menu__top">Projects</a>
+        <ul class="menu__list">
+          <li><a href="triageflow.html">TriageFlow</a></li>
+          <li><a href="lumaire.html">Lumaire</a></li>
+          <li><a href="mgvc.html" aria-current="page">MGVC decoder</a></li>
+          <li><a href="march-madness.html">Bracket optimizer</a></li>
+          <li><a href="games.html">Swap Courier (game)</a></li>
+        </ul>
+      </div>
       <a href="resume.html">Résumé</a>
       <a href="mailto:zachgill@umich.edu">Email</a>
     </nav>
@@ -29,7 +38,7 @@
 </header>
 
 <main id="main" class="cs wrap">
-  <p class="crumb"><a href="./#work">← All work</a></p>
+  <p class="crumb"><a href="projects.html">← All projects</a></p>
 
   <header class="cs__head">
     <h1>MGVC decoder</h1>
@@ -44,6 +53,32 @@
   <section class="cs__section">
     <h2>Where the extra bits are</h2>
     <p>An MGVC disc uses the same multiview coding (MVC) that 3D Blu-rays use for the second eye. Instead of a second view of the scene, the dependent view carries corrections for the first. A mapping file on the disc, <code>EDL.bin</code>, describes how the virtual streams fit together.</p>
+    <figure class="fig">
+      <div class="fig__plate diagram">
+        <svg viewBox="0 0 955 262" role="img" aria-labelledby="mgvc-title">
+          <title id="mgvc-title">The decoder takes three inputs from the disc: the 8-bit base view, which went through a lossy encode; the per-frame shift values stored in SEI messages; and the dependent view, which carries corrections. It combines them into 12-bit frames. Encoding those frames to 12-bit HEVC in MKV is the goal and is not finished yet.</title>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="d-head"/></marker>
+          </defs>
+          <g class="d-edges" marker-end="url(#arrow)">
+            <path d="M220 44H258V108H296"/>
+            <path d="M220 131H296"/>
+            <path d="M220 218H258V154H296"/>
+            <path d="M540 131H606"/>
+          </g>
+          <g class="d-edges d-edges--goal" marker-end="url(#arrow)">
+            <path d="M780 131H821"/>
+          </g>
+          <g class="d-node"><rect x="10" y="8" width="210" height="72" rx="4"/><text x="115" y="40" text-anchor="middle"><tspan class="d-t">Base view</tspan><tspan x="115" dy="19" class="d-s">8-bit AVC, lossy</tspan></text></g>
+          <g class="d-node"><rect x="10" y="95" width="210" height="72" rx="4"/><text x="115" y="127" text-anchor="middle"><tspan class="d-t">Shift values</tspan><tspan x="115" dy="19" class="d-s">one per frame, in SEI</tspan></text></g>
+          <g class="d-node"><rect x="10" y="182" width="210" height="72" rx="4"/><text x="115" y="214" text-anchor="middle"><tspan class="d-t">Dependent view</tspan><tspan x="115" dy="19" class="d-s">MVC corrections</tspan></text></g>
+          <g class="d-node"><rect x="300" y="95" width="240" height="72" rx="4"/><text x="420" y="127" text-anchor="middle"><tspan class="d-t">Reconstruct</tspan><tspan x="420" dy="19" class="d-s">(base &#8810; 4) + shifted correction</tspan></text></g>
+          <g class="d-node is-data"><rect x="610" y="95" width="170" height="72" rx="4"/><text x="695" y="127" text-anchor="middle"><tspan class="d-t">12-bit frames</tspan><tspan x="695" dy="19" class="d-s">verified shift map only</tspan></text></g>
+          <g class="d-node is-goal"><rect x="825" y="95" width="120" height="72" rx="4"/><text x="885" y="127" text-anchor="middle"><tspan class="d-t">HEVC in MKV</tspan><tspan x="885" dy="19" class="d-s">the goal</tspan></text></g>
+        </svg>
+      </div>
+      <figcaption>The pipeline, redrawn from the diagram on my original site. The dashed box is the end-to-end encode I haven’t finished yet.</figcaption>
+    </figure>
     <p>I worked from Panasonic’s Japanese release of <i>The Wind Rises</i> (VWBS-1531), Panasonic’s patent <a href="https://patents.google.com/patent/US9392246B2/en">US9392246B2</a>, and the bitstreams themselves. On this disc, the per-frame shift values turned up inside nested SEI messages in the MVC stream:</p>
     <figure class="fig">
       <div class="fig__plate">
@@ -115,6 +150,16 @@ output = (base &lt;&lt; 4) + (correction &lt;&lt; max(shift_b - 8, 0))</code></p
 
 <footer class="foot">
   <div class="wrap">
+    <nav class="foot__pages" aria-label="All pages">
+      <a href="./">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="triageflow.html">TriageFlow</a>
+      <a href="lumaire.html">Lumaire</a>
+      <a href="mgvc.html" aria-current="page">MGVC decoder</a>
+      <a href="march-madness.html">Bracket optimizer</a>
+      <a href="games.html">Swap Courier</a>
+      <a href="resume.html">Résumé</a>
+    </nav>
     <span>Zach Gillespie · Ann Arbor, Michigan</span>
     <nav aria-label="Elsewhere">
       <a href="mailto:zachgill@umich.edu">zachgill@umich.edu</a>
